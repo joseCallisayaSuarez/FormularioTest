@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Test Vocacional</title>
+<style>
+  body { font-family: Arial, sans-serif; max-width: 600px; margin: 20px auto; padding: 10px; }
+  .question { margin-bottom: 20px; }
+  .result { font-weight: bold; font-size: 1.2em; color: darkgreen; margin-top: 30px; }
+  button { padding: 10px 20px; font-size: 1em; }
+</style>
+</head>
+<body>
+
+<h1>Test Vocacional</h1>
+<form id="quizForm">
+  <div class="question">
+    <p>1. ¿Qué prefieres?</p>
+    <label><input type="radio" name="q1" value="STEM" required /> Trabajar con números y lógica</label><br/>
+    <label><input type="radio" name="q1" value="SOCIAL" /> Trabajar con personas</label><br/>
+    <label><input type="radio" name="q1" value="ART" /> Trabajar con creatividad/artes</label>
+  </div>
+
+  <div class="question">
+    <p>2. ¿Qué actividad disfrutas más?</p>
+    <label><input type="radio" name="q2" value="STEM" required /> Resolver problemas matemáticos</label><br/>
+    <label><input type="radio" name="q2" value="SOCIAL" /> Ayudar a otros</label><br/>
+    <label><input type="radio" name="q2" value="ART" /> Crear obras artísticas</label>
+  </div>
+
+  <div class="question">
+    <p>3. ¿Qué materia te gusta más en el colegio?</p>
+    <label><input type="radio" name="q3" value="STEM" required /> Ciencias exactas</label><br/>
+    <label><input type="radio" name="q3" value="SOCIAL" /> Ciencias sociales</label><br/>
+    <label><input type="radio" name="q3" value="ART" /> Artes</label>
+  </div>
+
+  <div class="question">
+    <p>4. ¿Cómo prefieres trabajar?</p>
+    <label><input type="radio" name="q4" value="STEM" required /> Con datos y tecnología</label><br/>
+    <label><input type="radio" name="q4" value="SOCIAL" /> Con personas y comunidades</label><br/>
+    <label><input type="radio" name="q4" value="ART" /> Con diseños y creatividad</label>
+  </div>
+
+  <div class="question">
+    <p>5. ¿Qué describiría mejor tu personalidad?</p>
+    <label><input type="radio" name="q5" value="STEM" required /> Analítico y lógico</label><br/>
+    <label><input type="radio" name="q5" value="SOCIAL" /> Empático y comunicativo</label><br/>
+    <label><input type="radio" name="q5" value="ART" /> Imaginativo y expresivo</label>
+  </div>
+
+  <button type="submit">Ver Resultado</button>
+</form>
+
+<div id="result" class="result"></div>
+
+<script>
+  const form = document.getElementById('quizForm');
+  const resultDiv = document.getElementById('result');
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    // Contar respuestas
+    const answers = new FormData(form);
+    let scores = { STEM: 0, SOCIAL: 0, ART: 0 };
+
+    for (let [key, value] of answers.entries()) {
+      scores[value]++;
+    }
+
+    // Determinar categoría con más puntaje
+    let maxCategory = null;
+    let maxScore = -1;
+    for (const category in scores) {
+      if (scores[category] > maxScore) {
+        maxScore = scores[category];
+        maxCategory = category;
+      }
+    }
+
+    // Mostrar resultado
+    let message = '';
+    if (maxCategory === 'STEM') {
+      message = 'Tu perfil es orientado a carreras STEM: Ingeniería, Matemáticas, Ciencias de la Computación, Física, etc.';
+    } else if (maxCategory === 'SOCIAL') {
+      message = 'Tu perfil es orientado a carreras Sociales: Psicología, Trabajo Social, Educación, Sociología, etc.';
+    } else if (maxCategory === 'ART') {
+      message = 'Tu perfil es orientado a carreras Artísticas: Diseño Gráfico, Artes Plásticas, Música, Comunicación, etc.';
+    }
+
+    resultDiv.textContent = message;
+  });
+</script>
+
+</body>
+</html>
